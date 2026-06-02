@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dm267ybxigt4w"]
+
+[ext_resource type="Script" uid="uid://c1rmlb12me21i" path="res://scripts/pipes.gd" id="1_3ahhd"]
+[ext_resource type="Texture2D" uid="uid://dc3x8o8vutxmu" path="res://assets/pipe.png" id="1_f17p0"]
+[ext_resource type="AudioStream" uid="uid://kjqpr6l6tasr" path="res://assets/Ling.mp3" id="3_prsvi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f17p0"]
+size = Vector2(78, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ahhd"]
+size = Vector2(72, 524)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prsvi"]
+size = Vector2(78, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v53nb"]
+size = Vector2(72, 524)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c66uf"]
+size = Vector2(5, 198)
+
+[node name="Pipes" type="Area2D" unique_id=1808196714 groups=["Pipes"]]
+script = ExtResource("1_3ahhd")
+
+[node name="TopPipe" type="Sprite2D" parent="." unique_id=152538970]
+position = Vector2(0, -380)
+texture = ExtResource("1_f17p0")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1290870105]
+position = Vector2(0, -118)
+shape = SubResource("RectangleShape2D_f17p0")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1592101437]
+position = Vector2(0, -398)
+shape = SubResource("RectangleShape2D_3ahhd")
+
+[node name="BottomPipe" type="Sprite2D" parent="." unique_id=416332347]
+position = Vector2(0, 380)
+texture = ExtResource("1_f17p0")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=465596954]
+position = Vector2(0, 118)
+shape = SubResource("RectangleShape2D_prsvi")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=986542468]
+position = Vector2(0, 398)
+shape = SubResource("RectangleShape2D_v53nb")
+
+[node name="ScoreArea" type="Area2D" parent="." unique_id=1106527529]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=907527126]
+position = Vector2(36.5, 0)
+shape = SubResource("RectangleShape2D_c66uf")
+
+[node name="ScoreSound" type="AudioStreamPlayer" parent="." unique_id=2101092960]
+stream = ExtResource("3_prsvi")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="ScoreArea" to="." method="_on_score_area_body_entered"]
