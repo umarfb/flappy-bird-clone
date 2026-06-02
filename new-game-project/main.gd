@@ -16,7 +16,7 @@ var pipes : Array
 
 func _ready() -> void:
 	screen_size = get_window().size
-	ground_height = $MarginContainerGround.get_node("Sprite2D").texture.get_height()
+	ground_height = $Ground.get_node("Sprite2D").texture.get_height()
 	new_game()
 
 func new_game() -> void:
